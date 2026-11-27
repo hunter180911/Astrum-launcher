@@ -4,13 +4,12 @@ android {
     namespace 'dev.horizon.android'
     compileSdk 35
     defaultConfig {
-        applicationId providers.gradleProperty('appId').getOrElse('ae.net.Voltlauncher')
-        // The rolling debug channel is a separate app: its own icon label, so
-        // testers can keep it next to the stable launcher without confusion.
-        manifestPlaceholders = [appLabel: providers.gradleProperty('appId').getOrElse('ae.net.Voltlauncher') == 'ae.net.Voltlauncher.debug' ? 'Volt Debug' : 'Volt Launcher']
+        applicationId providers.gradleProperty('appId').getOrElse('ae.net.Astrumlauncher')
+        // The rolling debug channel has a separate app label.
+        manifestPlaceholders = [appLabel: providers.gradleProperty('appId').getOrElse('ae.net.Astrumlauncher') == 'ae.net.Astrumlauncher.debug' ? 'Astrum Debug' : 'Astrum Launcher']
         minSdk providers.gradleProperty('minSdk').getOrElse('28').toInteger()
         targetSdk 35
-        versionCode providers.gradleProperty('versionCode').orElse(providers.environmentVariable('VOLT_VERSION_CODE')).getOrElse('34').toInteger()
+        versionCode providers.gradleProperty('versionCode').orElse(providers.environmentVariable('ASTRUM_VERSION_CODE')).getOrElse('34').toInteger()
         versionName '1.2.1'
         ndk { abiFilters providers.gradleProperty('abi').get() }
     }
@@ -36,15 +35,12 @@ android {
             debuggable false
             jniDebuggable false
             minifyEnabled false
-            // Retain the existing installation's signing identity for upgrades.
-            // Only the public certificate enters the APK; the key stays in .local/.
             signingConfig signingConfigs.development
         }
     }
     sourceSets.main {
         java.srcDirs = ['java']
         manifest.srcFile 'AndroidManifest.xml'
-        // The Discord app's Rich Presence service interface (see THIRD_PARTY_NOTICES.md).
         aidl.srcDirs = ['aidl']
         jniLibs.srcDirs = ['../../.local/android/gradle-jni']
         assets.srcDirs = ['../../.local/android/gradle-assets']
